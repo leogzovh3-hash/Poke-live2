@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Pokémon Live Catcher – Panel</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json" />
+</head>
+<body class="panel-body">
+  <div class="panel-container">
+    <header>
+      <h1>⚡ Pokémon Live Catcher</h1>
+      <p class="subtitle">Versión web para celular · TikTok Live</p>
+    </header>
+
+    <section class="card connection-card">
+      <h2>1. Conectar a TikTok Live</h2>
+      <div class="form-row">
+        <input type="text" id="username" placeholder="username de TikTok (sin @)" autocomplete="off" />
+        <button id="btnConnect" class="btn primary">Conectar</button>
+        <button id="btnDisconnect" class="btn danger" disabled>Desconectar</button>
+      </div>
+      <div id="status" class="status">Desconectado</div>
+    </section>
+
+    <section class="card">
+      <h2>2. Abrir el juego (Overlay)</h2>
+      <p style="font-size:0.9rem;color:var(--muted);margin-bottom:0.6rem;">
+        Abre este enlace en otra pestaña o “Añadir a pantalla de inicio”. Luego usa <b>Mobile gaming</b> o compartir pantalla en TikTok.
+      </p>
+      <div class="url-box">
+        <code id="overlayUrl">/overlay</code>
+        <button id="btnCopy" class="btn small">Copiar</button>
+      </div>
+      <a id="openOverlay" href="/overlay" target="_blank" class="btn primary" style="display:inline-block;margin-top:0.5rem;text-decoration:none;">
+        Abrir Overlay →
+      </a>
+    </section>
+
+    <section class="card">
+      <h2>Cómo juegan los viewers</h2>
+      <ul class="rules">
+        <li><b>Comentarios:</b> escriben <code>captura</code>, <code>catch</code> o el nombre del Pokémon.</li>
+        <li><b>Regalos (todos):</b> se convierten en Balls según diamantes:
+          <ul>
+            <li>1–9 💎 → Poké Ball</li>
+            <li>10–49 💎 → Super Ball / Poké Ball+</li>
+            <li>50–199 💎 → Ultra Ball</li>
+            <li>200–499 💎 → Ultra Ball fuerte</li>
+            <li>500+ 💎 → Master Ball (garantizado)</li>
+          </ul>
+        </li>
+        <li><b>Tap Tap / Likes:</b> dan buff de captura a todos (hasta +30%).</li>
+        <li><b>Follow:</b> también da un pequeño buff.</li>
+        <li><b>Niveles:</b> cada captura da XP. Subes de nivel automáticamente.</li>
+        <li><b>Logros:</b> se desbloquean al alcanzar hitos (primer captura, legendario, nivel 10, etc.).</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Modo Demo (probar sin LIVE)</h2>
+      <p style="font-size:0.88rem;color:var(--muted);margin-bottom:0.6rem;">Simula eventos para ver cómo se ve el juego:</p>
+      <div class="demo-buttons">
+        <button class="btn demo" data-type="chat" data-comment="captura">💬 captura</button>
+        <button class="btn demo" data-type="chat" data-comment="Pikachu">💬 nombre</button>
+        <button class="btn demo" data-type="gift" data-diamonds="1" data-gift="Rosa">🌹 1💎</button>
+        <button class="btn demo" data-type="gift" data-diamonds="15" data-gift="TikTok">🎁 15💎</button>
+        <button class="btn demo" data-type="gift" data-diamonds="99" data-gift="Universe">🌌 99💎</button>
+        <button class="btn demo" data-type="gift" data-diamonds="500" data-gift="Lion">🦁 500💎</button>
+        <button class="btn demo" data-type="like">❤️ Tap Tap</button>
+        <button class="btn demo" data-type="follow">⭐ Follow</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Cómo usar desde el celular (sin PC)</h2>
+      <ol class="rules" style="padding-left:1.2rem;">
+        <li>Hostea este proyecto (o usa un servicio gratuito).</li>
+        <li>Abre el <b>Overlay</b> en el navegador del teléfono.</li>
+        <li>En TikTok → LIVE → elige <b>Mobile gaming</b> o <b>Compartir pantalla</b>.</li>
+        <li>Selecciona la pestaña del juego como pantalla a compartir.</li>
+        <li>¡Los viewers ya pueden capturar Pokémon!</li>
+      </ol>
+    </section>
+
+    <footer>
+      Fan-made · No afiliado a Nintendo / Pokémon / TikTok<br>
+      Usa tiktok-live-connector
+    </footer>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="panel.js"></script>
+</body>
+</html>

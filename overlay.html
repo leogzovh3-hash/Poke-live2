@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Pokémon Live Catcher</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json" />
+</head>
+<body class="overlay-body">
+  <div id="game">
+    <div class="header">
+      <div class="logo">⚡ POKÉLIVE</div>
+      <div id="connectionBadge" class="badge offline">● Offline</div>
+    </div>
+
+    <div id="encounter" class="encounter hidden">
+      <div class="pokemon-card">
+        <div class="rarity-tag" id="rarityTag">COMÚN</div>
+        <div class="pokemon-sprite" id="pokemonSprite">❓</div>
+        <div class="pokemon-name" id="pokemonName">¿¿¿</div>
+        <div class="pokemon-info">
+          <span id="pokemonType">—</span>
+          <span id="catchRate">Tasa: —%</span>
+        </div>
+        <div class="catch-meter">
+          <div class="meter-fill" id="meterFill"></div>
+        </div>
+        <div class="hint-text">Escribe <b>captura</b> o el nombre</div>
+        <div class="ball-indicator" id="ballIndicator"></div>
+      </div>
+    </div>
+
+    <div id="feed" class="feed"></div>
+
+    <div class="leaderboard">
+      <h3>🏆 Top Entrenadores</h3>
+      <ol id="leaderboardList">
+        <li class="empty">Nadie ha capturado aún...</li>
+      </ol>
+    </div>
+
+    <!-- Anuncio de captura -->
+    <div id="catchAnnounce" class="catch-announce hidden">
+      <div class="announce-content">
+        <div class="announce-title">¡CAPTURA!</div>
+        <div class="announce-user" id="announceUser"></div>
+        <div class="announce-pokemon" id="announcePokemon"></div>
+      </div>
+    </div>
+
+    <!-- Toast de logro -->
+    <div id="achieveToast" class="achieve-toast hidden">
+      <div class="achieve-inner">
+        <div class="achieve-label">🏅 ¡LOGRO DESBLOQUEADO!</div>
+        <div id="achieveText" class="achieve-text"></div>
+      </div>
+    </div>
+
+    <div id="likeBuff" class="like-buff hidden">
+      ❤️ TAP TAP +<span id="buffPercent">0</span>%
+    </div>
+
+    <div class="mobile-controls" id="mobileControls">
+      <button id="btnForceSpawn" class="m-btn">Nuevo Pokémon</button>
+      <button id="btnDemoCatch" class="m-btn">Simular captura</button>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
